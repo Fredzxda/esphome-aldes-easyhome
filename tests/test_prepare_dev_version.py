@@ -38,7 +38,7 @@ class DevelopmentVersionTests(unittest.TestCase):
             root = Path(directory)
             self.fixture(root)
             example = root / 'examples/aldes-easyhome.yaml'
-            example.write_text(example.read_text(encoding='utf-8').replace('v1.2.0', 'v9.9.9'), encoding='utf-8')
+            example.write_text(example.read_text(encoding='utf-8').replace('v1.3.0', 'v9.9.9'), encoding='utf-8')
             package = root / 'packages/easyhome.yaml'
             original = package.read_bytes()
             with self.assertRaises(ValueError):
