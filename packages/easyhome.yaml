@@ -3,6 +3,10 @@
 #
 # Manual Boost TX test: inverted TX GPIO1, RX GPIO3.
 # Optional room labels supplied by the consuming YAML: piece_1, piece_2, piece_3.
+substitutions:
+  firmware_version: "1.2.0"
+
+
 external_components:
   - source:
       type: git
@@ -119,6 +123,7 @@ button:
 # Raw iBUS humidity is used; VarHR is NOT the humidity QAI.
 # All QAI entities stay unavailable until the three humidity probes and CO2 are received.
 sensor:
+
   - platform: template
     id: ibus_qai_humid_wet
     name: "QAI humidite elevee"
@@ -168,7 +173,7 @@ text_sensor:
     name: "Version firmware Aldes"
     entity_category: diagnostic
     icon: mdi:information-outline
-    lambda: 'return {"1.2.0"};'
+    lambda: 'return {"${firmware_version}"};'
     update_interval: 60s
   - platform: template
     name: "Polluant dominant"
@@ -204,6 +209,16 @@ output:
 
 # User controls in Home Assistant (not diagnostic entities).
 switch:
+  - platform: template
+    id: ibus_humidity_corrected
+    name: "Afficher humidités corrigées"
+    icon: mdi:water-percent
+    optimistic: true
+    restore_mode: RESTORE_DEFAULT_OFF
+    on_turn_on:
+      - lambda: 'id(easyhome_ibus).set_corrected_humidity_enabled(true);'
+    on_turn_off:
+      - lambda: 'id(easyhome_ibus).set_corrected_humidity_enabled(false);'
   - platform: template
     id: ibus_night_enabled
     name: "Mode nuit LEDs"
@@ -259,10 +274,13 @@ globals:
 # Light POWER immediately at ESPHome startup, before Home Assistant time sync.
 # Reevaluate at first valid time synchronization and periodically afterwards.
 esphome:
+  project:
+    name: Fredzxda.aldes_easyhome
+    version: ${firmware_version}
   on_boot:
-    priority: 600
-    then:
-      - output.turn_on: ibus_power_led
+    - priority: 600
+      then:
+        - output.turn_on: ibus_power_led
 
 script:
   - id: ibus_update_led_night_mode
