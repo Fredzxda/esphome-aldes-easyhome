@@ -1,21 +1,17 @@
-# Release package v1.2.0-dev. Import from GitHub with packages:
+# Release package v1.2.0. Import from GitHub with packages:
 #   easyhome: github://Fredzxda/esphome-aldes-easyhome/packages/easyhome.yaml@main
 #
 # Manual Boost TX test: inverted TX GPIO1, RX GPIO3.
 # Optional room labels supplied by the consuming YAML: piece_1, piece_2, piece_3.
 substitutions:
-  firmware_version: "1.2.0-dev"
+  firmware_version: "1.2.0"
 
-# DEV_ONLY_BEGIN
-packages:
-  development_diagnostics: !include dev-diagnostics.yaml
-# DEV_ONLY_END
 
 external_components:
   - source:
       type: git
       url: https://github.com/Fredzxda/esphome-aldes-easyhome
-      ref: dev/connectivity-diagnostics
+      ref: main
     components: [aldes_ibus]
     refresh: always
 
@@ -127,70 +123,6 @@ button:
 # Raw iBUS humidity is used; VarHR is NOT the humidity QAI.
 # All QAI entities stay unavailable until the three humidity probes and CO2 are received.
 sensor:
-# DEV_ONLY_BEGIN
-# Development-only diagnostics: remove all six before merging to main.
-# Values are independent of the display switch and do not feed internal calculations.
-  - platform: template
-    name: "Diagnostic humidité brute ${piece_1}"
-    entity_category: diagnostic
-    device_class: humidity
-    state_class: measurement
-    unit_of_measurement: "%"
-    accuracy_decimals: 2
-    update_interval: 10s
-    lambda: 'return id(easyhome_ibus).get_raw_humidity(0);'
-
-  - platform: template
-    name: "Diagnostic humidité corrigée ${piece_1}"
-    entity_category: diagnostic
-    device_class: humidity
-    state_class: measurement
-    unit_of_measurement: "%"
-    accuracy_decimals: 2
-    update_interval: 10s
-    lambda: 'return id(easyhome_ibus).get_corrected_humidity(0);'
-
-  - platform: template
-    name: "Diagnostic humidité brute ${piece_2}"
-    entity_category: diagnostic
-    device_class: humidity
-    state_class: measurement
-    unit_of_measurement: "%"
-    accuracy_decimals: 2
-    update_interval: 10s
-    lambda: 'return id(easyhome_ibus).get_raw_humidity(1);'
-
-  - platform: template
-    name: "Diagnostic humidité corrigée ${piece_2}"
-    entity_category: diagnostic
-    device_class: humidity
-    state_class: measurement
-    unit_of_measurement: "%"
-    accuracy_decimals: 2
-    update_interval: 10s
-    lambda: 'return id(easyhome_ibus).get_corrected_humidity(1);'
-
-  - platform: template
-    name: "Diagnostic humidité brute ${piece_3}"
-    entity_category: diagnostic
-    device_class: humidity
-    state_class: measurement
-    unit_of_measurement: "%"
-    accuracy_decimals: 2
-    update_interval: 10s
-    lambda: 'return id(easyhome_ibus).get_raw_humidity(2);'
-
-  - platform: template
-    name: "Diagnostic humidité corrigée ${piece_3}"
-    entity_category: diagnostic
-    device_class: humidity
-    state_class: measurement
-    unit_of_measurement: "%"
-    accuracy_decimals: 2
-    update_interval: 10s
-    lambda: 'return id(easyhome_ibus).get_corrected_humidity(2);'
-
-# DEV_ONLY_END
 
   - platform: template
     id: ibus_qai_humid_wet
