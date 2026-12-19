@@ -1,10 +1,10 @@
-# Release package v1.2.0. Import from GitHub with packages:
+# Release package v1.2.0-dev. Import from GitHub with packages:
 #   easyhome: github://Fredzxda/esphome-aldes-easyhome/packages/easyhome.yaml@main
 #
 # Manual Boost TX test: inverted TX GPIO1, RX GPIO3.
 # Optional room labels supplied by the consuming YAML: piece_1, piece_2, piece_3.
 substitutions:
-  firmware_version: "1.2.0"
+  firmware_version: "1.2.0-dev"
 
 
 external_components:
