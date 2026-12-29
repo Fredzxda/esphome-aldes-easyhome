@@ -61,7 +61,7 @@ api:
     - lambda: |-
         ++id(dev_api_connections);
         // A log viewer is also an API client. Do not mistake it for Home Assistant.
-        if (client_info.rfind("Home Assistant", 0) == 0) {
+        if (client_info.find("Home Assistant") == 0) {
           if (id(dev_ha_seen)) ++id(dev_ha_reconnections);
           id(dev_ha_seen) = true;
           ESP_LOGI("easyhome.diag", "Home Assistant connected, reconnects=%u",
@@ -69,7 +69,7 @@ api:
         }
   on_client_disconnected:
     - lambda: |-
-        if (client_info.rfind("Home Assistant", 0) == 0) {
+        if (client_info.find("Home Assistant") == 0) {
           ++id(dev_ha_disconnects);
           ESP_LOGW("easyhome.diag", "Home Assistant disconnected, disconnects=%u",
                    static_cast<unsigned>(id(dev_ha_disconnects)));
