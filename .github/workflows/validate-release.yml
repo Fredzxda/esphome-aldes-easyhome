@@ -24,6 +24,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+          cache: pip
+          cache-dependency-path: .github/requirements-ci.txt
       - name: Test automatic production cleanup
         run: python -m unittest discover -s tests -v
       - name: Check version consistency
@@ -32,7 +34,18 @@ jobs:
         run: |
           python scripts/prepare_dev_version.py --check
       - name: Install ESPHome
-        run: python -m pip install 'esphome==2026.12.3'
+        run: python -m pip install -r .github/requirements-ci.txt
+      - name: Cache PlatformIO dependencies
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.platformio/packages
+            ~/.platformio/platforms
+            ~/.platformio/.cache
+          key: platformio-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.profile }}-${{ hashFiles('.github/requirements-ci.txt') }}-${{ hashFiles('packages/**', 'examples/**') }}
+          restore-keys: |
+            platformio-v1-${{ runner.os }}-${{ runner.arch }}-${{ matrix.profile }}-${{ hashFiles('.github/requirements-ci.txt') }}-
+
       - name: Prepare offline profile
         env:
           PROFILE: ${{ matrix.profile }}
