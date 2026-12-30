@@ -1,0 +1,15 @@
+version: 3
+inheritance: true
+reviews:
+  behavior:
+    merge_risk_instructions: |
+      Treat changes to iBUS framing, timing, VMC commands, recovery, and firmware memory as high risk. Check ESPHome API compatibility, preservation of production behavior, and DEV_ONLY stripping. Require evidence from tests and compilation; do not infer hardware validation from CI.
+    code_guidelines:
+      enabled: true
+  auto_review:
+    base_branches:
+      - '^dev/.*$'
+  output:
+    summary:
+      instructions: |
+        Summarize functional changes, compatibility, regression risks, tests and documentation. Distinguish verified results from assumptions.

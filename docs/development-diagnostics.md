@@ -66,12 +66,13 @@ https://esphome.io/components/api/, https://esphome.io/components/debug/.
 
 La substitution `firmware_version` dans `packages/easyhome.yaml` alimente à la
 fois le projet ESPHome et le capteur « Version firmware Aldes ». Les branches
-hors `main` utilisent le suffixe `-dev` (par exemple `1.2.0-dev`).
+`dev/**` utilisent le suffixe `-dev` (par exemple `1.2.0-dev`).
 
-Le workflow `prepare-dev-version.yml` est déclenché à la création d'une branche,
-à chaque push hors main, et manuellement. Il applique le suffixe une seule fois
+Le workflow `prepare-dev-version.yml` exécute le marquage uniquement pour les
+branches `dev/**`, à leur création, à chaque push ou sur déclenchement manuel.
+Il applique le suffixe une seule fois
 et vérifie les versions avant de committer uniquement les deux fichiers concernés.
-Les tags et main sont exclus. Le workflow doit exister dans la branche créée ;
+Les tags et toutes les autres branches, dont `main`, sont exclus. Le workflow doit exister dans la branche créée ;
 pour les branches futures issues de main, il devra donc d'abord y être intégré.
 Un push produit avec GITHUB_TOKEN ne redéclenche pas les workflows : la validation
 complète du commit automatique pourra être lancée manuellement si nécessaire.

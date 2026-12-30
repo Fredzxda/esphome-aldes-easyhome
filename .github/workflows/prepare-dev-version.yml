@@ -2,7 +2,7 @@ name: Mark development branch firmware versions
 on:
   create:
   push:
-    branches-ignore: [main]
+    branches: ['dev/**']
   workflow_dispatch:
 permissions:
   contents: write
@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   mark:
-    if: github.ref_type == 'branch' && github.ref_name != 'main'
+    if: github.ref_type == 'branch' && startsWith(github.ref_name, 'dev/')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
